@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LEGEND AI STUDIO</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080811;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    border-bottom: 1px solid #25243c;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #a78bfa;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    color: white;
+}
+
+.language {
+    background: #24213d;
+    padding: 11px 18px;
+    border-radius: 10px;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 35px;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 6vw, 55px);
+    margin-bottom: 18px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #aaa9c0;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.studio {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 25px;
+    background: #11111f;
+    border: 1px solid #302b50;
+    border-radius: 20px;
+}
+
+label {
+    display: block;
+    margin: 18px 0 10px;
+    color: #d8d5ed;
+}
+
+textarea {
+    width: 100%;
+    height: 145px;
+    padding: 16px;
+    border-radius: 12px;
+    border: 1px solid #383451;
+    background: #090912;
+    color: white;
+    resize: vertical;
+    font-size: 15px;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #a78bfa;
+}
+
+select, input[type=file] {
+    width: 100%;
+    padding: 13px;
+    background: #090912;
+    border: 1px solid #383451;
+    border-radius: 10px;
+    color: white;
+}
+
+.generate {
+    width: 100%;
+    padding: 17px;
+    margin-top: 25px;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#7138db,#2563eb);
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.generate:hover {
+    opacity: .85;
+}
+
+.note {
+    text-align: center;
+    color: #77758e;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+@media(max-width:600px) {
+    .studio {
+        margin: 15px;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">✦ LEGEND AI</div>
+    <button class="language" onclick="changeLanguage()">
+        English
+    </button>
+</header>
+
+<section class="hero">
+    <h1 id="title">
+        حوّل خيالك إلى <span>فيديو أسطوري</span>
+    </h1>
+    <p id="subtitle">
+        اصنع فيديوهات احترافية بالذكاء الاصطناعي
+        انطلاقاً من مجرد نص أو صورة.
+    </p>
+</section>
+
+<main class="studio">
+
+    <label id="promptLabel">✍️ وصف الفيديو</label>
+
+    <textarea id="prompt"
+    placeholder="صف المشهد الذي تريد تحويله إلى فيديو..."></textarea>
+
+    <label id="styleLabel">🎬 نمط الفيديو</label>
+
+    <select id="style">
+        <option value="cinematic">سينمائي</option>
+        <option value="realistic">واقعي</option>
+        <option value="anime">أنمي</option>
+        <option value="fantasy">خيالي</option>
+        <option value="scifi">خيال علمي</option>
+    </select>
+
+    <label id="imageLabel">🖼️ صورة مرجعية (اختياري)</label>
+
+    <input type="file" id="referenceImage" accept="image/*">
+
+    <label id="detailsLabel">👤 تفاصيل الشخصية (اختياري)</label>
+
+    <textarea id="details"
+    placeholder="صف ملامح الوجه، الشعر، الملابس والتفاصيل..."></textarea>
+
+    <label id="durationLabel">⏱️ مدة الفيديو</label>
+
+    <select id="duration">
+        <option value="5">5 ثوانٍ</option>
+        <option value="10">10 ثوانٍ</option>
+        <option value="15">15 ثانية</option>
+    </select>
+
+    <button class="generate" id="generateBtn">
+        ✨ إنشاء الفيديو
+    </button>
+
+    <p class="note" id="note">
+        منصة صناعة الفيديوهات بالذكاء الاصطناعي
+    </p>
+
+</main>
+
+<script>
+let english = false;
+
+function changeLanguage() {
+    english = !english;
+
+    document.documentElement.lang = english ? "en" : "ar";
+    document.documentElement.dir = english ? "ltr" : "rtl";
+
+    document.querySelector(".language").textContent =
+        english ? "العربية" : "English";
+
+    document.getElementById("title").innerHTML =
+        english
+        ? 'Turn your imagination into <span>Legendary Video</span>'
+        : 'حوّل خيالك إلى <span>فيديو أسطوري</span>';
+
+    document.getElementById("subtitle").textContent =
+        english
+        ? "Create professional AI videos from text or images."
+        : "اصنع فيديوهات احترافية بالذكاء الاصطناعي انطلاقاً من مجرد نص أو صورة.";
+
+    document.getElementById("promptLabel").textContent =
+        english ? "✍️ Video description" : "✍️ وصف الفيديو";
+
+    document.getElementById("styleLabel").textContent =
+        english ? "🎬 Video style" : "🎬 نمط الفيديو";
+
+    document.getElementById("imageLabel").textContent =
+        english ? "🖼️ Reference image (optional)" : "🖼️ صورة مرجعية (اختياري)";
+
+    document.getElementById("detailsLabel").textContent =
+        english ? "👤 Character details (optional)" : "👤 تفاصيل الشخصية (اختياري)";
+
+    document.getElementById("durationLabel").textContent =
+        english ? "⏱️ Video duration" : "⏱️ مدة الفيديو";
+
+    document.getElementById("generateBtn").textContent =
+        english ? "✨ Generate Video" : "✨ إنشاء الفيديو";
+
+    document.getElementById("note").textContent =
+        english ? "AI Video Creation Platform" : "منصة صناعة الفيديوهات بالذكاء الاصطناعي";
+
+    document.getElementById("prompt").placeholder =
+        english ? "Describe your video scene..." : "صف المشهد الذي تريد تحويله إلى فيديو...";
+
+    document.getElementById("details").placeholder =
+        english ? "Describe face, hair, clothes and details..." : "صف ملامح الوجه، الشعر، الملابس والتفاصيل...";
+
+    const styles = document.getElementById("style").options;
+    const names = english
+        ? ["Cinematic", "Realistic", "Anime", "Fantasy", "Sci-Fi"]
+        : ["سينمائي", "واقعي", "أنمي", "خيالي", "خيال علمي"];
+
+    for(let i=0; i<styles.length; i++) {
+        styles[i].textContent = names[i];
+    }
+
+    const durations = document.getElementById("duration").options;
+    const durationNames = english
+        ? ["5 seconds", "10 seconds", "15 seconds"]
+        : ["5 ثوانٍ", "10 ثوانٍ", "15 ثانية"];
+
+    for(let i=0; i<durations.length; i++) {
+        durations[i].textContent = durationNames[i];
+    }
+}
+</script>
+
+</body>
+</html>
