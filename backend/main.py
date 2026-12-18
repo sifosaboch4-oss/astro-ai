@@ -116,3 +116,40 @@ async def create_video_request(request):
 app.router.routes.append(
     Route("/api/video-requests", create_video_request, methods=["POST"])
 )
+
+# ASTRO CORE integration
+try:
+    from core.orchestrator import astro_orchestrator
+except ModuleNotFoundError:
+    from backend.core.orchestrator import astro_orchestrator
+
+
+async def astro_plan(request):
+    try:
+        data = await request.json()
+        prompt = str(data.get("prompt", "")).strip()
+        duration = int(data.get("duration", 10))
+
+        if not prompt:
+            return JSONResponse(
+                {"error": "Video description is required"},
+                status_code=400
+            )
+
+        result = await astro_orchestrator.process_request(
+            prompt=prompt,
+            duration=duration
+        )
+
+        return JSONResponse(result)
+
+    except ValueError as error:
+        return JSONResponse(
+            {"error": str(error)},
+            status_code=400
+        )
+
+
+app.router.routes.append(
+    Route("/api/astro/plan", astro_plan, methods=["POST"])
+)
