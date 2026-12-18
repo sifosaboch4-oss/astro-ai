@@ -85,7 +85,7 @@ onClick={async () => {
       formData.append('image', image)
     }
 
-    const response = await fetch('http://127.0.0.1:8001/api/video-requests', {
+    const response = await fetch('https://astro-ai-vjrm.onrender.com/api/video-requests', {
       method: 'POST',
       body: formData
     })
