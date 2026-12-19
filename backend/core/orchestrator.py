@@ -33,10 +33,11 @@ class AstroOrchestrator:
                     "status": "success",
                     "result": ai_result
                 }
-            except Exception:
+            except Exception as error:
+                print(f"ASTRO OPENAI ERROR: {type(error).__name__}: {error}", flush=True)
                 ai_planning = {
                     "status": "error",
-                    "message": "OpenAI request failed. Check API configuration and logs."
+                    "message": f"OpenAI request failed: {type(error).__name__}"
                 }
 
         return {
