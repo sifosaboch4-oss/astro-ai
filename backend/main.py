@@ -118,10 +118,7 @@ app.router.routes.append(
 )
 
 # ASTRO CORE integration
-try:
-    from core.orchestrator import astro_orchestrator
-except ModuleNotFoundError:
-    from backend.core.orchestrator import astro_orchestrator
+from core.orchestrator import astro_orchestrator
 
 
 async def astro_plan(request):

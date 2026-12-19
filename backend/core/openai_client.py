@@ -1,5 +1,5 @@
 from openai import AsyncOpenAI
-from backend.core.config import astro_config
+from core.config import astro_config
 
 
 def get_openai_client():

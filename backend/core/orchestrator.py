@@ -1,7 +1,7 @@
-from backend.core.router import astro_router
-from backend.core.quality import quality_director
-from backend.core.scene_planner import scene_planner
-from backend.core.openai_client import generate_text
+from core.router import astro_router
+from core.quality import quality_director
+from core.scene_planner import scene_planner
+from core.openai_client import generate_text
 
 
 class AstroOrchestrator:

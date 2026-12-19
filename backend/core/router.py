@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from backend.core.config import astro_config
+from core.config import astro_config
 
 
 @dataclass
