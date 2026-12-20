@@ -1,0 +1,123 @@
+{
+  "concepts": [
+    {
+      "id": "dinosaur",
+      "terms": ["dinosaur", "dinosaurs", "ديناصور", "ديناصورات", "dinosaure"],
+      "meaning": "A prehistoric animal used as a visual subject.",
+      "category": "subject",
+      "related": ["animal", "creature", "reptile"]
+    },
+    {
+      "id": "human",
+      "terms": ["human", "person", "man", "woman", "boy", "girl", "إنسان", "شخص", "رجل", "امرأة", "ولد", "بنت", "homme", "femme"],
+      "meaning": "A human character appearing in the scene.",
+      "category": "subject",
+      "related": ["character", "face", "body"]
+    },
+    {
+      "id": "flying",
+      "terms": ["fly", "flies", "flying", "flew", "يطير", "تحلق", "يحلق", "vole", "voler"],
+      "meaning": "Movement through the air.",
+      "category": "action",
+      "related": ["air", "sky", "wings"]
+    },
+    {
+      "id": "running",
+      "terms": ["run", "runs", "running", "يركض", "يجري", "courir", "court"],
+      "meaning": "Fast movement on foot.",
+      "category": "action",
+      "related": ["movement", "speed"]
+    },
+    {
+      "id": "riding",
+      "terms": ["ride", "riding", "rides", "يركب", "يقود", "monter", "conduit"],
+      "meaning": "Using or controlling a vehicle or animal for movement.",
+      "category": "action",
+      "related": ["vehicle", "movement"]
+    },
+    {
+      "id": "futuristic_city",
+      "terms": ["futuristic city", "future city", "مدينة مستقبلية", "مدينة متطورة", "ville futuriste"],
+      "meaning": "An advanced city with futuristic architecture and technology.",
+      "category": "environment",
+      "related": ["buildings", "technology", "streets"]
+    },
+    {
+      "id": "forest",
+      "terms": ["forest", "woods", "غابة", "غابات", "forêt"],
+      "meaning": "A natural environment filled with trees and vegetation.",
+      "category": "environment",
+      "related": ["trees", "nature", "plants"]
+    },
+    {
+      "id": "camera_movement",
+      "terms": ["camera movement", "tracking shot", "pan", "دوران الكاميرا", "حركة الكاميرا", "travelling", "mouvement de caméra"],
+      "meaning": "Movement of the camera while filming.",
+      "category": "camera",
+      "related": ["tracking", "pan", "tilt", "dolly"]
+    },
+    {
+      "id": "close_up",
+      "terms": ["close-up", "close up", "لقطة مقربة", "لقطة قريبة", "gros plan"],
+      "meaning": "A shot framing a subject or detail closely.",
+      "category": "camera",
+      "related": ["face", "detail", "portrait"]
+    },
+    {
+      "id": "wide_shot",
+      "terms": ["wide shot", "long shot", "لقطة واسعة", "لقطة بعيدة", "plan large"],
+      "meaning": "A shot showing a broad view of the scene.",
+      "category": "camera",
+      "related": ["environment", "landscape"]
+    },
+    {
+      "id": "golden_lighting",
+      "terms": ["golden lighting", "golden sunlight", "إضاءة ذهبية", "ضوء ذهبي", "lumière dorée"],
+      "meaning": "Warm golden illumination, often associated with sunset.",
+      "category": "lighting",
+      "related": ["sunlight", "warmth", "sunset"]
+    },
+    {
+      "id": "dramatic_lighting",
+      "terms": ["dramatic lighting", "إضاءة درامية", "إضاءة قوية", "éclairage dramatique"],
+      "meaning": "High-impact lighting that creates visual contrast and mood.",
+      "category": "lighting",
+      "related": ["contrast", "shadows", "mood"]
+    },
+    {
+      "id": "realistic_shadows",
+      "terms": ["realistic shadows", "natural shadows", "ظلال واقعية", "ظلال طبيعية", "ombres réalistes"],
+      "meaning": "Shadows that behave consistently with the scene lighting.",
+      "category": "lighting",
+      "related": ["light", "depth", "realism"]
+    },
+    {
+      "id": "cinematic",
+      "terms": ["cinematic", "film look", "سينمائي", "سينمائية", "cinématique"],
+      "meaning": "A visual style resembling professional cinema.",
+      "category": "style",
+      "related": ["composition", "lighting", "camera"]
+    },
+    {
+      "id": "realistic",
+      "terms": ["realistic", "photorealistic", "hyperrealistic", "واقعي", "واقعية", "حقيقي", "réaliste"],
+      "meaning": "An appearance resembling real-world photography.",
+      "category": "style",
+      "related": ["details", "textures", "lighting"]
+    },
+    {
+      "id": "anime",
+      "terms": ["anime", "انمي", "أنمي", "رسوم يابانية"],
+      "meaning": "Japanese animation-inspired visual style.",
+      "category": "style",
+      "related": ["animation", "illustration"]
+    },
+    {
+      "id": "bicycle",
+      "terms": ["bicycle", "bike", "دراجة", "دراجة هوائية", "vélo"],
+      "meaning": "A two-wheeled human-powered vehicle.",
+      "category": "object",
+      "related": ["vehicle", "riding", "wheels"]
+    }
+  ]
+}
