@@ -34,7 +34,10 @@ class AstroOrchestrator:
                     "result": ai_result
                 }
             except Exception as error:
-                print(f"ASTRO OPENAI ERROR: {type(error).__name__}: {error}", flush=True)
+                print(
+                    f"ASTRO OPENAI ERROR: {type(error).__name__}: {error}",
+                    flush=True
+                )
                 ai_planning = {
                     "status": "error",
                     "message": f"OpenAI request failed: {type(error).__name__}"
@@ -47,7 +50,8 @@ class AstroOrchestrator:
                 "score": quality.score,
                 "status": quality.status,
                 "issues": quality.issues,
-                "recommendations": quality.recommendations
+                "recommendations": quality.recommendations,
+                "analysis": quality.analysis
             },
             "scene_plan": scene_plan,
             "ai_planning": ai_planning,

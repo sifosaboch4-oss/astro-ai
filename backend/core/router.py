@@ -10,30 +10,36 @@ class ModelProvider:
 
 
 class AstroRouter:
-    def __init__(self):
-        status = astro_config.provider_status()
 
+    PRIORITY = {
+        "planning": ("anthropic", "google", "openai"),
+        "text": ("anthropic", "google", "openai"),
+        "analysis": ("google", "anthropic", "openai"),
+        "video": ("video",)
+    }
+
+    def __init__(self):
         self.providers = {
             "openai": ModelProvider(
-                name="OpenAI",
-                tasks=("planning", "text", "analysis"),
-                enabled=status["openai"]
+                "OpenAI",
+                ("planning", "text", "analysis"),
+                bool(astro_config.OPENAI_API_KEY)
             ),
             "anthropic": ModelProvider(
-                name="Claude",
-                tasks=("planning", "text", "analysis"),
-                enabled=status["anthropic"]
+                "Claude",
+                ("planning", "text", "analysis"),
+                bool(astro_config.ANTHROPIC_API_KEY)
             ),
             "google": ModelProvider(
-                name="Gemini",
-                tasks=("planning", "text", "analysis"),
-                enabled=status["gemini"]
+                "Gemini",
+                ("planning", "text", "analysis"),
+                bool(astro_config.GEMINI_API_KEY)
             ),
             "video": ModelProvider(
-                name="Video Engine",
-                tasks=("video",),
-                enabled=status["runway"]
-            ),
+                "Video Engine",
+                ("video",),
+                bool(astro_config.RUNWAY_API_KEY)
+            )
         }
 
     def available_providers(self, task):
@@ -43,16 +49,52 @@ class AstroRouter:
             if provider.enabled and task in provider.tasks
         ]
 
+    def select_provider(self, task, preferred=None):
+        if task not in self.PRIORITY:
+            return None
+
+        order = list(self.PRIORITY[task])
+
+        if preferred in order:
+            order.remove(preferred)
+            order.insert(0, preferred)
+
+        for provider_id in order:
+            provider = self.providers[provider_id]
+
+            if provider.enabled and task in provider.tasks:
+                return {
+                    "id": provider_id,
+                    "name": provider.name,
+                    "fallback": provider_id != order[0]
+                }
+
+        return None
+
     def status(self):
+        configured = {
+            key: provider.enabled
+            for key, provider in self.providers.items()
+        }
+
         return {
             "engine": "ASTRO CORE",
             "router": "ready",
-            "connected_providers": [
+            "configured_providers": [
                 provider.name
                 for provider in self.providers.values()
                 if provider.enabled
             ],
-            "provider_status": astro_config.provider_status()
+            "provider_status": {
+                "openai": configured["openai"],
+                "anthropic": configured["anthropic"],
+                "gemini": configured["google"],
+                "runway": configured["video"],
+                "google_cloud": bool(
+                    astro_config.GOOGLE_CLOUD_PROJECT
+                )
+            },
+            "note": "Configured keys do not guarantee API availability."
         }
 
 
